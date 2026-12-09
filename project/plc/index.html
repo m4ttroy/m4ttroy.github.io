@@ -34,9 +34,9 @@
 
     <nav class="nav" id="main-nav" aria-label="Main navigation">
       <a href="../../#about">About</a>
-      <a href="../robotic/">Robotics</a>
-      <a href="./" aria-current="page">PLC Projects</a>
       <a href="../../#capabilities">Capabilities</a>
+      <a href="./" aria-current="page">PLC Projects</a>
+      <a href="../robotic/">Robotics</a>
       <a class="nav-contact" href="../../#contact">Contact <span>↗</span></a>
     </nav>
   </header>
@@ -46,12 +46,9 @@
     <section class="page-hero band">
       <div class="page-hero-copy reveal">
         <p class="eyebrow"><span class="status-dot"></span> INDUSTRIAL AUTOMATION / PLC</p>
-        <h1>PLC programs, <span class="gradient-text">shown running.</span></h1>
+        <h1>PLC Projects <span class="gradient-text">Engineering Portfolio.</span></h1>
         <p class="hero-description">
-          Three CODESYS prototypes built around practical automation tasks: a
-          water tank that manages its level, a garage that counts vehicles and
-          a machine that fills bottles. Each recording is paired with a short
-          explanation of its control sequence.
+          Simulations are built using CODESYS around practical automation tasks: a water tank that manages its level, a parking-lot spot counter that track vehicles entering and going out, and a machine that fills bottles automatically. Each projects are simulated using the built-in HMI editor and recorded for documentation. All projects are paired with a short explanation of its control sequence, and test procedure.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#water-tank">View the projects <span>↓</span></a>
@@ -61,9 +58,8 @@
 
       <ol class="project-index reveal" aria-label="Jump to a project">
         <li><a href="#water-tank"><span>01</span><b>Water Tank Level Control</b><em>PROCESS</em></a></li>
-        <li><a href="#parking-counter"><span>02</span><b>Parking Garage Counter</b><em>COUNTING</em></a></li>
-        <li><a href="#bottle-filling"><span>03</span><b>Bottle Filling Machine</b><em>SEQUENCE</em></a></li>
-        <li><a href="#publication"><span>04</span><b>Publication</b><em>IEEE</em></a></li>
+        <li><a href="#parking-counter"><span>02</span><b>Parking Garage Counter</b><em>CTUD</em></a></li>
+        <li><a href="#bottle-filling"><span>03</span><b>Bottle Filling Machine</b><em>TON</em></a></li>
       </ol>
     </section>
 
@@ -74,26 +70,25 @@
           <div class="video-frame">
             <video controls preload="metadata" playsinline aria-label="Water tank level control simulation">
               <source src="../../assets/media/plc/Water_Tank_Sim.mp4" type="video/mp4">
-              Your browser does not support embedded video.
             </video>
           </div>
-          <p class="video-caption"><span>FIG. 01 — SIMULATION RECORDING</span><span>UPPER + LOWER SENSOR</span></p>
+          <p class="video-caption"><span>Water Tank Simulation Using Two-level Sensor</span><span>Built-in HMI Editor</span></p>
         </div>
 
         <div class="project-body reveal">
           <p class="section-label">01 / PROCESS CONTROL</p>
           <h2>Water Tank Level Control</h2>
           <p class="project-summary">
-            A two-point level-control arrangement. A lower sensor requests
-            filling when the level is low, while an upper sensor stops the
-            filling operation when the tank reaches its upper limit.
+            A two-level water buoy sensors arrangement. A lower sensor requests filling when the level is low to prevent empty tank, while an upper sensor stops the filling operation when the tank reaches its upper limit to prevent overfilled tank. The motor-pump is also equiped with a cut-off sensor if no water is detected to prevent motor damage. Simulation uses built-in HMI with switches and LED indicators to interact with the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
           <ol class="logic-steps">
-            <li>The lower-level sensor detects that the tank needs filling.</li>
+            <li>The lower-level sensor detects if the tank needs filling.</li>
             <li>The fill output remains active as the water level rises between the two sensors.</li>
             <li>The upper-level sensor detects the full condition and switches the fill output off.</li>
+            <li>A sensor is positioned to detect water inside the motor-pump and will raise alert if not presence.</li>
+            <li>Fault sensor is trigerred manually to check system response.</li>
           </ol>
           <p class="note">
             The separation between the lower and upper switching points creates
@@ -105,14 +100,13 @@
           <dl class="io-grid">
             <div>
               <dt>INPUTS</dt>
-              <dd><ul><li>Lower-level sensor</li><li>Upper-level sensor</li></ul></dd>
+              <dd><ul><li>Lower-level sensor</li><li>Upper-level sensor</li><li>Motor-pump sensor</li></ul></dd>
             </div>
             <div>
               <dt>OUTPUTS</dt>
-              <dd><ul><li>Fill pump / inlet valve</li></ul></dd>
+              <dd><ul><li>Motor-pump outlet</li></ul></dd>
             </div>
           </dl>
-          <div class="tags"><span>CODESYS</span><span>Ladder Diagram</span><span>Level Sensors</span></div>
         </div>
       </div>
     </section>
@@ -124,28 +118,29 @@
           <div class="video-frame">
             <video controls preload="metadata" playsinline aria-label="Parking garage counter simulation">
               <source src="../../assets/media/plc/Garage_Counter.mp4" type="video/mp4">
-              Your browser does not support embedded video.
             </video>
           </div>
-          <p class="video-caption"><span>FIG. 02 — SIMULATION RECORDING</span><span>ENTRY + EXIT COUNT</span></p>
+          <p class="video-caption"><span>Parking-lot Spots Counter</span><span>Built-in HMI Editor</span></p>
         </div>
 
         <div class="project-body reveal">
-          <p class="section-label">02 / COUNTING</p>
+          <p class="section-label">02 / CTUD</p>
           <h2>Parking Garage Counter</h2>
           <p class="project-summary">
-            A vehicle-occupancy counter. Entry and exit events update the
-            current number of vehicles in the garage, allowing the controller
-            to track occupancy and indicate when capacity is reached.
+            A parking-lot spots counter to monitor spots available and returns number of available spots, empty, and full signal. Vehicle entry and exit updates the current number of vehicles in the parking-lot counter, allowing the system to track occupancy and indicate when capacity is reached. Add guard to prevent minus and over capacity from the available spots configured. Simulation uses built-in HMI with switches, text-box, and LED indicators to interact with the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
           <ol class="logic-steps">
-            <li>An entry sensor detects a vehicle and increments the count.</li>
-            <li>An exit sensor detects a departing vehicle and decrements the count.</li>
-            <li>The current count is compared against the configured garage capacity.</li>
+            <li>An entry sensor detects a vehicle entering and decrease the count of available spots.</li>
+            <li>An exit sensor detects a vehicle exitting and increase the count of available spots.</li>
+            <li>The current count is compared against the configured garage capacity and returns FULL or EMPTY indicator signal.</li>
+            <li>A guard is added to prevent minus or over capacity of the parking-lot spots.</li>
+            <li>Minus capacity and over capacity are tried to check the system response.</li>
           </ol>
-
+          <p class="note">
+            A parking-lots counter to monitor the available spots to ease a driver when searching for parking area. Uses simple CTUD to monitor the events and returns the available space.
+          </p>
           <h3 class="mini-title">I/O OVERVIEW</h3>
           <dl class="io-grid">
             <div>
@@ -154,10 +149,9 @@
             </div>
             <div>
               <dt>OUTPUTS</dt>
-              <dd><ul><li>Vehicle-count display</li><li>Garage-full indicator</li></ul></dd>
+              <dd><ul><li>Vehicle-count display</li><li>Full indicator</li><li>Empty indicator</li></ul></dd>
             </div>
           </dl>
-          <div class="tags"><span>CODESYS</span><span>Ladder Diagram</span><span>Counters</span></div>
         </div>
       </div>
     </section>
@@ -169,19 +163,16 @@
           <div class="video-frame">
             <video controls preload="metadata" playsinline aria-label="Bottle filling machine simulation">
               <source src="../../assets/media/plc/Bottle_Fill_TON.mp4" type="video/mp4">
-              Your browser does not support embedded video.
             </video>
           </div>
-          <p class="video-caption"><span>FIG. 03 — SIMULATION RECORDING</span><span>TON TIMER</span></p>
+          <p class="video-caption"><span>Automatic Bottle Filling</span><span>Built-in HMI Editor</span></p>
         </div>
 
         <div class="project-body reveal">
-          <p class="section-label">03 / SEQUENCE CONTROL</p>
+          <p class="section-label">03 / TON-Delay</p>
           <h2>Bottle Filling Machine</h2>
           <p class="project-summary">
-            A timed filling sequence. A TON (on-delay) timer controls the
-            filling interval after a bottle is detected at the filling
-            position.
+            A timed filling sequence. A TON (on-delay) timer controls the filling interval after a bottle is detected at the filling position and automatically retrieve the new bottle to be filled. The conveyor-belt is also equiped with a protection sensor if a fault is detected to prevent motor damage. Simulation uses built-in HMI with switches and LED indicators to interact with the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
@@ -189,57 +180,30 @@
             <li>A bottle reaches the filling position and activates the detection input.</li>
             <li>The fill valve opens and the TON timer begins timing.</li>
             <li>When the timer reaches its preset time, the filling output switches off.</li>
-            <li>The sequence returns to a state ready for the next bottle.</li>
+            <li>The sequence returns to a state ready for the next bottle by moving the conveyor-belt.</li>
+            <li>Fault sensor is trigerred manually to check system response.</li>
           </ol>
           <p class="note">
-            A time-based filling sequence assumes the flow rate is sufficiently
-            consistent. If the flow rate changes, the delivered volume may
-            change even when the timer preset stays the same.
+            A time-based filling sequence that assumes the flow rate is sufficiently consistent, and automate the bottle changing activity with detection sensor and TON function.
           </p>
 
           <h3 class="mini-title">I/O OVERVIEW</h3>
           <dl class="io-grid">
             <div>
               <dt>INPUTS</dt>
-              <dd><ul><li>Bottle-detection sensor</li><li>Start command</li></ul></dd>
+              <dd><ul><li>Bottle-detection sensor</li><li>TON Function</li><li>Motor protection sensor</li></ul></dd>
             </div>
             <div>
               <dt>OUTPUTS</dt>
               <dd><ul><li>Fill valve</li></ul></dd>
             </div>
           </dl>
-          <div class="tags"><span>CODESYS</span><span>Ladder Diagram</span><span>TON Timer</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLICATION: RETAINED FROM THE PROVIDED PAGE -->
-    <section class="band" id="publication">
-      <div class="section-wrap publication-wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-label">04 / PUBLICATION</p>
-            <h2>Research,<br><span class="muted">published.</span></h2>
-          </div>
-          <p>Conference publication listed in IEEE Xplore.</p>
-        </div>
-
-        <div class="publication-card reveal">
-          <div>
-            <p class="section-label">IEEE XPLORE · ASCC 2026</p>
-            <h3>Asian Control Conference (ASCC) 2026</h3>
-            <p>Published in IEEE Xplore.</p>
-            <span class="doi">DOI 10.1109/ASCC70886.2026.11702318</span>
-          </div>
-          <a class="button button-outline" href="https://doi.org/10.1109/ASCC70886.2026.11702318" target="_blank" rel="noopener noreferrer">
-            View publication <span>↗</span>
-          </a>
         </div>
       </div>
     </section>
 
     <!-- CLOSING -->
-    <section class="band band-alt">
+    <section class="band">
       <div class="section-wrap cta reveal">
         <div>
           <p class="section-label">NEXT / ROBOTICS</p>

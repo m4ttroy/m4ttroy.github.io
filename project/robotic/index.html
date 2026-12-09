@@ -34,9 +34,9 @@
 
     <nav class="nav" id="main-nav" aria-label="Main navigation">
       <a href="../../#about">About</a>
+      <a href="../../#capabilities">Capabilities</a>
       <a href="../plc/">PLC Projects</a>
       <a href="./" aria-current="page">Robotics</a>
-      <a href="../../#capabilities">Capabilities</a>
       <a class="nav-contact" href="../../#contact">Contact <span>↗</span></a>
     </nav>
   </header>
@@ -47,10 +47,7 @@
         <p class="eyebrow"><span class="status-dot"></span> ROBOTICS / SIMULATION / CONTROL</p>
         <h1>Robots that sense, <span class="gradient-text">move and adapt.</span></h1>
         <p class="hero-description">
-          A selection of work and research directions in underwater robotics,
-          robot simulation, control-system design and autonomous behaviour.
-          The entries distinguish simulation work from research and
-          architecture studies.
+          A selection of work and research directions in underwater robotics, robot simulation, control-system design and autonomous behaviour. The entries distinguish simulation work from research and architecture studies.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#rov-simulation">Explore the projects <span>↓</span></a>
@@ -59,88 +56,143 @@
       </div>
 
       <ol class="project-index reveal" aria-label="Jump to a robotics project">
-        <li><a href="#rov-simulation"><span>01</span><b>BlueROV2 Simulation</b><em>GAZEBO / ROS 2</em></a></li>
-        <li><a href="#visual-servoing"><span>02</span><b>Underwater Visual Servoing</b><em>CONTROL</em></a></li>
-        <li><a href="#multi-rov"><span>03</span><b>Multi-U-ROV Architecture</b><em>CONCEPT STUDY</em></a></li>
+        <li><a href="#visual-servoing"><span>01</span><b>Underwater Visual Servoing</b><em>CONTROL/ COMPUTER VISION</em></a></li>
+        <li><a href="#rov-simulation"><span>02</span><b>BlueROV2 Obstacle-Avoidance</b><em>GAZEBO / ROS2</em></a></li>
+        <li><a href="#multi-auv"><span>03</span><b>Multi-AUVs Architecture</b><em>FORMATION CONTROL</em></a></li>
       </ol>
-    </section>
-
-    <!-- PROJECT 01 -->
-    <section class="band band-alt" id="rov-simulation">
-      <div class="section-wrap robotics-project">
-        <div class="robotics-art art-rov reveal" aria-hidden="true">
-          <span class="art-index">PROJECT / 001</span>
-          <div class="rov-illustration">
-            <div class="rov-hull"></div>
-            <div class="rov-frame"></div>
-            <div class="rov-light"></div>
-            <div class="rov-sonar"></div>
-          </div>
-          <span class="art-caption">BLUE ROV 2 / UNDERWATER SIMULATION</span>
-        </div>
-
-        <div class="project-body reveal">
-          <p class="section-label">01 / SIMULATION &amp; AUTONOMOUS CONTROL</p>
-          <h2>BlueROV2 Survey &amp; Obstacle-Avoidance Simulation</h2>
-          <p class="project-summary">
-            A simulation workflow for underwater-robot survey missions,
-            combining waypoint tracking, vehicle control and sonar-based
-            obstacle detection in a Gazebo environment.
-          </p>
-
-          <h3 class="mini-title">ENGINEERING SCOPE</h3>
-          <ul class="detail-list">
-            <li>BlueROV2 model operating in a Gazebo underwater environment.</li>
-            <li>ROS 2 integration with ArduSub guided setpoint control.</li>
-            <li>Ping sonar data used for obstacle-detection and avoidance experiments.</li>
-            <li>Survey-path following and controller evaluation using trajectory and execution metrics.</li>
-          </ul>
-
-          <div class="tags">
-            <span>BlueROV2</span><span>ROS 2</span><span>Gazebo</span>
-            <span>ArduSub</span><span>Ping Sonar</span><span>Control</span>
-          </div>
-          <p class="status-note"><span class="status-dot"></span> SIMULATION / CONTROLLER DEVELOPMENT</p>
+      <div class="hero-landscape reveal">
+        <div class="landscape-frame">
+          <img src="../../assets/media/robotic/team.jpg" alt="DEEP-UNDER ROV Team 2026" class="team-photo" loading="lazy">
+          <span class="portrait-index">DEEP-UNDER ROV Team 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- PROJECT 02 -->
-    <section class="band" id="visual-servoing">
+    <!-- PROJECT 01 -->
+    <section class="band band-alt" id="visual-servoing">
       <div class="section-wrap robotics-project robotics-project-flip">
-        <div class="robotics-art art-vision reveal" aria-hidden="true">
-          <span class="art-index">PROJECT / 002</span>
-          <div class="vision-illustration">
-            <div class="vision-frame"></div>
-            <div class="vision-target"></div>
-            <div class="vision-crosshair">+</div>
-            <span>IMAGE-BASED FEEDBACK</span>
+      <div class="robotics-art art-vision reveal">
+        <div class="vision-image-container">
+          <img
+            src="../../assets/media/robotic/apriltag.png"
+            alt="AprilTag visual marker used for underwater robot visual servoing"
+            class="vision-image"
+            loading="lazy"
+          >
           </div>
-          <span class="art-caption">VISUAL SERVOING / UNDERWATER ROBOTICS</span>
+          <div>
+          <img
+            src="../../assets/media/robotic/supri1.jpg"
+            alt="Underwater ROV platform"
+            class="vision-image"
+            loading="lazy"
+          >
         </div>
+      </div>
+      <div class="project-body reveal">
+          <p class="section-label">01 / CONTROL ENGINEERING RESEARCH</p>
 
-        <div class="project-body reveal">
-          <p class="section-label">02 / CONTROL ENGINEERING RESEARCH</p>
-          <h2>Visual Servoing for an Underwater Robot</h2>
+          <h2><span class="gradient-text">Stereo-Enhanced</span> Image-Based Visual Servoing for U-ROV</h2>
           <p class="project-summary">
-            Master's thesis work focused on image-based visual servoing (IBVS)
-            for nonlinear control of an underwater robot. The research connects
-            visual feedback with the robot's motion and control objectives.
+              Master's thesis work focused on implementing stereo-camera depth data for classic image-based visual servoing (IBVS) nonlinear control of an underwater robot to stabilize the platform.
           </p>
-
           <h3 class="mini-title">RESEARCH TOPICS</h3>
           <ul class="detail-list">
-            <li>Image-based visual-servoing control formulation.</li>
-            <li>Relationship between image features and vehicle motion.</li>
-            <li>Nonlinear control design for underwater-robot applications.</li>
-            <li>Model-based analysis of the vehicle's motion response.</li>
+              <li>Stereo-camera depth data integration to IBVS control formulation.</li>
+              <li>Frame transformation from Camera to Body frame.</li>
+              <li>Nonlinear control design for underwater-robot applications.</li>
+              <li>Model-based analysis of the vehicle's motion response.</li>
           </ul>
 
           <div class="tags">
-            <span>IBVS</span><span>Underwater Robotics</span>
-            <span>Nonlinear Control</span><span>System Modelling</span>
+              <span>IBVS</span>
+              <span>Underwater Robotics</span>
+              <span>Nonlinear Control</span>
+              <span>System Modelling</span>
           </div>
-          <p class="status-note"><span class="status-dot"></span> MASTER'S THESIS / RESEARCH</p>
+
+          <p class="status-note">
+              <span class="status-dot"></span>
+              MASTER'S THESIS / RESEARCH
+          </p>
+
+          <!-- BUTTON MUST BE HERE -->
+          <div class="project-actions">
+              <a class="button button-primary"
+                  href="https://github.com/DEEP-UNDER-ROV/IBVS_Observer-based_Controller"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  GitHub Repository <span>↗</span>
+              </a>
+          </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 02 -->
+    <section class="band" id="rov-simulation">
+      <div class="section-wrap robotics-project">
+        <!-- LEFT COLUMN: SIMULATION FIGURES -->
+        <div class="robotics-art art-rov reveal">
+          <div class="simulation-figures">
+            <!-- FIGURE 01: GAZEBO SIMULATION -->
+            <figure class="simulation-figure">
+              <img
+                src="../../assets/media/robotic/gz_sim.png"
+                alt="BlueROV2 simulation in Gazebo"
+                class="vision-image"
+                loading="lazy"
+              >
+              </figure>
+              <!-- FIGURE 02: SURVEY ROUTE -->
+              <figure class="simulation-figure">
+                <img
+                  src="../../assets/media/robotic/survey_route.png"
+                  alt="Underwater ROV survey trajectory and waypoint route"
+                  class="vision-image"
+                  loading="lazy"
+                >
+              </figure>
+              </div>
+            </div>
+            <!-- RIGHT COLUMN: PROJECT DESCRIPTION -->
+            <div class="project-body reveal">
+              <p class="section-label">
+                    02 / SIMULATION &amp; AUTONOMOUS CONTROL
+              </p>
+              <h2>BlueROV2 Survey &amp; Obstacle-Avoidance Simulation</h2>
+              <p class="project-summary">
+                    A simulation workflow for underwater-robot survey missions, combining waypoint tracking, vehicle control and sonar-based obstacle detection in a Gazebo environment.
+              </p>
+              <h3 class="mini-title">ENGINEERING SCOPE</h3>
+              <ul class="detail-list">
+                <li>BlueROV2 model operating in a Gazebo underwater environment.</li>
+                <li>ROS 2 integration with ArduSub guided setpoint control.</li>
+                <li>Ping sonar data used for obstacle-detection and avoidance experiments.</li>
+                <li>Survey-path following and controller evaluation using trajectory and execution metrics.</li>
+              </ul>
+              <div class="tags">
+                <span>BlueROV2</span>
+                <span>ROS 2</span>
+                <span>Gazebo</span>
+                <span>ArduSub</span>
+                <span>Ping Sonar</span>
+                <span>Control</span>
+              </div>
+              <p class="status-note">
+                <span class="status-dot"></span>
+                    SIMULATION / CONTROLLER DEVELOPMENT
+              </p>
+              <!-- GITHUB REPOSITORY -->
+              <div class="project-actions">
+                <a
+                  class="button button-primary"
+                   href="https://github.com/m4ttroy/obstacle_avoidance"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                GitHub Repository <span>↗</span>
+                </a>
+          </div>
         </div>
       </div>
     </section>
@@ -161,19 +213,16 @@
         </div>
 
         <div class="project-body reveal">
-          <p class="section-label">03 / SYSTEM ARCHITECTURE STUDY</p>
-          <h2>Centralized Multi-U-ROV Architecture</h2>
+          <p class="section-label">03 / COOPERATIVE FORMATION CONTROL</p>
+          <h2>Centralized Multi-AUVs Formation Control</h2>
           <p class="project-summary">
-            An architecture study for a three-vehicle underwater system: one
-            mothership coordinates two agent vehicles, while maintaining
-            independent tether connections to the agents and an uplink to the
-            ground station.
+            An architecture study for an n-underwater robots system: one mothership coordinates n-agent vehicles, while maintaining independent tether connections to the agents and an uplink to the ground station.
           </p>
 
           <h3 class="mini-title">ARCHITECTURE CONCEPT</h3>
           <ul class="detail-list">
             <li>One mothership acts as the central coordination vehicle.</li>
-            <li>Two agent U-ROVs operate as subordinate vehicles.</li>
+            <li>N-agent AUVs operate as subordinate vehicles.</li>
             <li>Each agent has an independent tether connection to the mothership.</li>
             <li>The mothership provides the communication link to the ground system.</li>
           </ul>
@@ -187,7 +236,32 @@
       </div>
     </section>
 
-    <section class="band">
+    <!-- PUBLICATION: RETAINED FROM THE PROVIDED PAGE -->
+    <section class="band" id="publication">
+      <div class="section-wrap publication-wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">04 / PUBLICATION</p>
+            <h2>Research,<br><span class="muted">published.</span></h2>
+          </div>
+          <p>Conference publication listed in IEEE Xplore.</p>
+        </div>
+
+        <div class="publication-card reveal">
+          <div>
+            <p class="section-label">IEEE XPLORE · ASCC 2026</p>
+            <h3>Asian Control Conference (ASCC) 2026</h3>
+            <p>Published in IEEE Xplore.</p>
+            <span class="doi">DOI 10.1109/ASCC70886.2026.11702318</span>
+          </div>
+          <a class="button button-outline" href="https://doi.org/10.1109/ASCC70886.2026.11702318" target="_blank" rel="noopener noreferrer">
+            View publication <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
       <div class="section-wrap cta reveal">
         <div>
           <p class="section-label">NEXT / INDUSTRIAL AUTOMATION</p>
