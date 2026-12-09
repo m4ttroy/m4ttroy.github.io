@@ -3,116 +3,243 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Matthew Troy P. — Robotics & Control Systems Engineer focused on underwater robotics, ROS 2, Gazebo, PLC automation and intelligent control.">
-  <meta name="author" content="Matthew Troy P.">
+  <meta name="description" content="Matthew Troy Putra — Control, automation and robotics engineering portfolio.">
+  <meta name="author" content="Matthew Troy Putra, S.T., M.T.">
   <meta name="theme-color" content="#07111f">
-  <meta property="og:title" content="Matthew Troy P. | Robotics & Control Systems Engineer">
-  <meta property="og:description" content="Engineering portfolio — underwater robotics, ROS 2, simulation, automation and control systems.">
+  <meta property="og:title" content="Matthew Troy Putra | Engineering Portfolio">
+  <meta property="og:description" content="Selected work in industrial automation, robotics and control systems.">
   <meta property="og:type" content="website">
-  <title>Matthew Troy P. | Robotics &amp; Control Systems Engineer</title>
+  <title>Matthew Troy Putra | Engineering Portfolio</title>
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/script.js" defer></script>
 </head>
+
 <body>
   <div class="grid-overlay" aria-hidden="true"></div>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Matthew Troy P. — home"><span class="brand-mark">✳</span><span>MATTHEW<span class="accent">.TROY</span></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <a class="brand" href="#home" aria-label="Matthew Troy Putra — home">
+      <span class="brand-mark">M<span>.</span></span>
+      <span class="brand-name">MATTHEW TROY PUTRA</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+      <span></span>
+    </button>
+
     <nav class="nav" id="main-nav" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#capabilities">Capabilities</a><a href="#research">Research</a><a class="nav-contact" href="#contact">Contact <span>↗</span></a>
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="project/plc/">PLC Projects</a>
+      <a href="project/robotic/">Robotics</a>
+      <a class="nav-contact" href="#contact">Contact <span>↗</span></a>
     </nav>
   </header>
 
   <main>
+    <!-- INTRODUCTION -->
     <section class="hero section-wrap" id="home">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> ENGINEERING / ROBOTICS / AUTONOMY</div>
-        <p class="hero-kicker">HELLO, I'M <span class="accent">MATTHEW TROY P.</span></p>
-        <h1>Robotics &amp; Control Systems <span class="gradient-text">Engineer.</span></h1>
-        <p class="hero-description">I work at the intersection of robotics, control engineering and industrial automation — exploring how intelligent algorithms and reliable software bring machines to life.</p>
+        <p class="eyebrow"><span class="status-dot"></span> ENGINEERING / AUTOMATION / ROBOTICS</p>
+        <p class="hero-kicker"><span class="accent">MATTHEW TROY PUTRA, S.T., M.T.</span></p>
+        <h1>Control &amp; Automation <span class="gradient-text">Engineer.</span></h1>
+        <p class="hero-description">
+          I work across control engineering, industrial automation and robotics —
+          translating engineering models and algorithms into simulations,
+          prototypes and practical systems.
+        </p>
+
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore projects <span>↘</span></a>
-          <a class="button button-quiet" href="mailto:matthew.troy271@gmail.com">Contact me <span>↗</span></a>
+          <a class="button button-primary" href="project/plc/">Explore PLC projects <span>↗</span></a>
+          <a class="button button-secondary" href="project/robotic/">Explore robotics <span>↗</span></a>
         </div>
-        <div class="hero-meta"><span>FOCUS AREAS</span><span>Underwater robotics</span><i></i><span>Robot simulation</span><i></i><span>Control systems</span></div>
-      </div>
-      <div class="hero-visual reveal" role="img" aria-label="Abstract technical illustration inspired by robotics and autonomous systems">
-        <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div><div class="visual-ring ring-three"></div>
-        <div class="visual-cross cross-a"></div><div class="visual-cross cross-b"></div>
-        <div class="visual-core"><span class="core-symbol">✳</span><span class="core-label">SYSTEMS<br>IN MOTION</span></div>
-        <div class="visual-tag tag-top"><span class="status-dot"></span> DESIGN / SIMULATE / VALIDATE</div>
-        <div class="visual-tag tag-bottom">FIG. 01 — ROBOTICS / CONTROL</div>
-        <span class="visual-coordinate">U-ROV<br>ROS 2 · PLC · MPC</span>
-      </div>
-    </section>
 
-    <section class="ticker" aria-label="Technical interests"><div class="ticker-track">
-      <span>UNDERWATER ROBOTICS</span><b>✳</b><span>ROS 2</span><b>✳</b><span>GAZEBO</span><b>✳</b><span>CONTROL THEORY</span><b>✳</b><span>PLC</span><b>✳</b><span>CODESYS</span><b>✳</b><span>STATE ESTIMATION</span><b>✳</b>
-      <span>UNDERWATER ROBOTICS</span><b>✳</b><span>ROS 2</span><b>✳</b><span>GAZEBO</span><b>✳</b><span>CONTROL THEORY</span><b>✳</b><span>PLC</span><b>✳</b><span>CODESYS</span><b>✳</b><span>STATE ESTIMATION</span><b>✳</b>
-    </div></section>
+        <div class="hero-meta">
+          <span>FOCUS AREAS</span>
+          <span>Industrial Automation</span><i></i>
+          <span>Control Systems</span><i></i>
+          <span>Robotics</span>
+        </div>
+      </div>
 
-    <section class="section-wrap section-block" id="about">
-      <div class="section-heading reveal"><p class="eyebrow">01 / ABOUT</p><h2>Curiosity-driven.<br><span class="muted">Engineering-focused.</span></h2></div>
-      <div class="about-content reveal">
-        <p class="lead">I’m Matthew Troy P., a Robotics &amp; Control Systems Engineer interested in autonomous machines, underwater robotics and the integration of software with physical systems.</p>
-        <p>My engineering interests span robot modelling and simulation, feedback control, state estimation and industrial automation. I enjoy turning theoretical methods into testable implementations, then evaluating system behaviour using clear engineering metrics.</p>
-        <p>Here you’ll find selected projects, simulation work and technical research. Project pages are intended to grow with implementation details, visual evidence, measured results and source-code links.</p>
-        <a class="text-link" href="#contact">Let's connect <span>↗</span></a>
+      <div class="hero-portrait reveal">
+        <div class="portrait-frame">
+          <img src="assets/media/profile.jpeg" alt="Portrait of Matthew Troy Putra" class="profile-image">
+          <span class="portrait-index">ENGINEERING PORTFOLIO / 2026</span>
+        </div>
+        <p class="portrait-caption">FROM SYSTEM MODELLING TO PRACTICAL IMPLEMENTATION.</p>
       </div>
     </section>
 
-    <section class="section-wrap section-block projects-section" id="projects">
-      <div class="section-heading reveal"><p class="eyebrow">02 / SELECTED WORK</p><h2>From engineering<br><span class="muted">questions to systems.</span></h2><p class="section-intro">A snapshot of the technical areas I work across. Detailed case studies, repositories and media can be linked as each project is prepared for publication.</p></div>
-      <div class="project-grid">
-        <article class="project-card project-feature reveal">
-          <div class="project-art art-rov"><span class="art-label">PROJECT / 001</span><div class="rov-graphic"><div class="rov-body"></div><div class="rov-fin"></div><div class="rov-light"></div><div class="rov-line"></div></div><span class="art-coordinate">U-ROV // UNDERWATER ROBOTICS</span></div>
-          <div class="project-info"><div class="project-type">FEATURED / ROBOTICS &amp; CONTROL</div><h3>U-ROV Development</h3><p>Simulation-led development and evaluation of an underwater robotic vehicle, focusing on trajectory tracking, depth regulation, state estimation and controller performance.</p><ul class="project-points"><li>PID-based control approaches with UKF state estimation</li><li>Nonlinear model predictive control (NMPC)</li><li>Gazebo simulation and ROS 2 integration</li><li>Evaluation using tracking, depth and computational metrics</li></ul><div class="tags"><span>ROS 2</span><span>Gazebo</span><span>PID</span><span>UKF</span><span>NMPC</span></div><a class="text-link project-link" href="mailto:matthew.troy271@gmail.com?subject=U-ROV%20project%20enquiry">Discuss this project <span>↗</span></a></div>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-art art-ros"><span class="art-label">PROJECT / 002</span><div class="node-map"><i></i><i></i><i></i><i></i><b>ROS 2</b></div><span class="art-coordinate">SIMULATION / MIDDLEWARE</span></div>
-          <div class="project-info"><div class="project-type">ROBOTICS SOFTWARE</div><h3>ROS 2 / Gazebo</h3><p>Robot software architecture and simulation workflows for developing, integrating and testing robotic behaviours in a virtual environment.</p><ul class="project-points"><li>ROS 2 nodes, topics and message flow</li><li>Gazebo world and robot simulation</li><li>Sensor, odometry and command interfaces</li></ul><div class="tags"><span>ROS 2</span><span>Gazebo</span><span>Python</span><span>C++</span></div><a class="text-link project-link" href="mailto:matthew.troy271@gmail.com?subject=ROS%202%20and%20Gazebo%20project%20enquiry">Discuss this project <span>↗</span></a></div>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-art art-plc"><span class="art-label">PROJECT / 003</span><div class="ladder"><div></div><div></div><div></div><div></div><div></div></div><span class="art-coordinate">INDUSTRIAL AUTOMATION</span></div>
-          <div class="project-info"><div class="project-type">INDUSTRIAL CONTROL</div><h3>PLC / CODESYS</h3><p>Programmable logic controller applications covering ladder logic, discrete control and structured automation sequences.</p><ul class="project-points"><li>PLC program structure and logic design</li><li>NO/NC contacts, coils and interlocks</li><li>Sequence logic and control validation</li></ul><div class="tags"><span>PLC</span><span>CODESYS</span><span>Ladder Logic</span><span>IEC 61131-3</span></div><a class="text-link project-link" href="mailto:matthew.troy271@gmail.com?subject=PLC%20and%20CODESYS%20project%20enquiry">Discuss this project <span>↗</span></a></div>
-        </article>
-        <article class="project-card reveal">
-          <div class="project-art art-control"><span class="art-label">PROJECT / 004</span><div class="plot"><svg viewBox="0 0 400 160" role="img" aria-label="Decorative illustrative control response curves"><path d="M0 130 C40 130 45 18 100 30 S150 110 205 76 S260 60 300 65 S350 65 400 65" /><path class="plot-secondary" d="M0 130 C60 130 70 55 130 55 S190 75 250 65 S330 65 400 65"/></svg></div><span class="art-coordinate">MODELLING / CONTROL</span></div>
-          <div class="project-info"><div class="project-type">CONTROL ENGINEERING</div><h3>Control Systems</h3><p>Modelling, simulation and comparative evaluation of feedback controllers, state estimators and model predictive control strategies.</p><ul class="project-points"><li>PID tuning and response analysis</li><li>State estimation using UKF concepts</li><li>NMPC formulation and tracking evaluation</li></ul><div class="tags"><span>PID</span><span>UKF</span><span>NMPC</span><span>MATLAB</span></div><a class="text-link project-link" href="mailto:matthew.troy271@gmail.com?subject=Control%20systems%20project%20enquiry">Discuss this project <span>↗</span></a></div>
-        </article>
-      </div>
-      <p class="section-footnote">PROJECT ARTWORK IS ILLUSTRATIVE. ADD YOUR OWN SIMULATION SCREENSHOTS, HARDWARE PHOTOS AND VERIFIED RESULTS WHEN AVAILABLE.</p>
-    </section>
+    <!-- ABOUT -->
+    <section class="section-block section-alt" id="about">
+      <div class="section-wrap section-grid">
+        <div class="section-heading reveal">
+          <p class="section-label">01 / ABOUT</p>
+          <h2>From model to<br><span class="muted">working machine.</span></h2>
+        </div>
 
-    <section class="section-wrap section-block" id="capabilities">
-      <div class="section-heading reveal"><p class="eyebrow">03 / CAPABILITIES</p><h2>Tools for building<br><span class="muted">intelligent systems.</span></h2></div>
-      <div class="skill-layout reveal">
-        <div class="skill-intro"><p class="lead">A multidisciplinary toolkit across robotics software, simulation, automation and control.</p><p>Technologies and methods represented here reflect the areas covered by my projects. Specific proficiency and project context can be discussed alongside each case study.</p></div>
-        <div class="skill-list">
-          <div class="skill-row"><span>01</span><div><h3>Robotics &amp; Middleware</h3><p>ROS 2 · Gazebo · Robot modelling · Navigation concepts</p></div><b>ROBOTICS</b></div>
-          <div class="skill-row"><span>02</span><div><h3>Programming</h3><p>Python · C++ · Linux · Git</p></div><b>SOFTWARE</b></div>
-          <div class="skill-row"><span>03</span><div><h3>Industrial Automation</h3><p>PLC · CODESYS · Ladder Logic · IEC 61131-3</p></div><b>INDUSTRY</b></div>
-          <div class="skill-row"><span>04</span><div><h3>Control &amp; Estimation</h3><p>PID · State Estimation · UKF · Nonlinear MPC</p></div><b>CONTROL</b></div>
-          <div class="skill-row"><span>05</span><div><h3>Engineering Analysis</h3><p>System Modelling · Simulation · Performance Evaluation</p></div><b>ANALYSIS</b></div>
+        <div class="about-content reveal">
+          <p class="lead">
+            I am a control and automation engineer interested in connecting
+            mechanical and electrical systems through sensors, controllers and
+            embedded intelligence.
+          </p>
+          <p>
+            My engineering journey began during my bachelor's degree, where I
+            investigated LiDAR-based 3D sensing for robot perception and worked
+            on sensor feedback and signal generation for an electric-vehicle
+            safety-control system. These experiences led me to explore control
+            engineering more deeply: how to model a system, design its feedback
+            controller and improve its response.
+          </p>
+          <p>
+            I continued this direction through a master's degree in Control
+            Engineering and Robotics at Institut Teknologi Bandung (ITB). My
+            thesis focused on visual-servoing control for an underwater robot.
+          </p>
+          <p>
+            I enjoy breaking complex problems into manageable engineering
+            questions, developing and testing solutions, and evaluating system
+            behaviour using measurable criteria.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="research-band" id="research"><div class="section-wrap research-inner reveal"><div><p class="eyebrow">04 / RESEARCH &amp; DOCUMENTATION</p><h2>Measure, compare,<br><span class="gradient-text">then improve.</span></h2><p>My U-ROV research explores trajectory tracking and depth regulation across PID-based control approaches with UKF estimation and an NMPC controller. The evaluation framework considers Euclidean tracking distance, RMSE, depth error, cross-track error and controller execution time. This section can host the eventual paper, technical report, plots and reproducible experiment details.</p><div class="tags research-tags"><span>Trajectory tracking</span><span>Depth regulation</span><span>RMSE</span><span>Cross-track error</span><span>Execution time</span></div></div><a class="button button-outline" href="mailto:matthew.troy271@gmail.com?subject=Research%20and%20technical%20work">Ask about my research <span>↗</span></a></div></section>
+    <!-- SELECTED PROJECT AREAS -->
+    <section class="section-block" id="projects">
+      <div class="section-wrap">
+        <div class="section-heading section-heading-wide reveal">
+          <p class="section-label">02 / SELECTED WORK</p>
+          <h2>Engineering questions,<br><span class="muted">tested in practice.</span></h2>
+          <p class="section-intro">
+            Browse project notes, simulation recordings and implementation
+            details across industrial automation and robotics.
+          </p>
+        </div>
 
-    <section class="section-wrap section-block contact-section" id="contact">
-      <div class="section-heading reveal"><p class="eyebrow">05 / CONTACT</p><h2>Let’s build<br><span class="muted">something meaningful.</span></h2></div>
-      <div class="contact-content reveal"><p class="lead">Interested in robotics, automation, control engineering or technical collaboration? Feel free to reach out.</p><div class="contact-links">
-        <a href="mailto:matthew.troy271@gmail.com" class="contact-item"><span>EMAIL</span><b>matthew.troy271@gmail.com</b><span>↗</span></a>
-        <a href="https://github.com/m4ttroy" target="_blank" rel="noopener noreferrer" class="contact-item"><span>GITHUB</span><b>github.com/m4ttroy</b><span>↗</span></a>
-      </div></div>
+        <div class="project-overview-grid">
+          <a class="overview-card reveal" href="project/plc/">
+            <div class="overview-art art-plc" aria-hidden="true">
+              <span class="art-index">PROJECT AREA / 01</span>
+              <div class="ladder-art">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="art-caption">INDUSTRIAL AUTOMATION</span>
+            </div>
+            <div class="overview-copy">
+              <p class="project-type">PLC / CODESYS</p>
+              <h3>Industrial Automation</h3>
+              <p>Discrete logic, timers, counters and process-control sequences demonstrated through PLC simulations.</p>
+              <span class="text-link">Explore PLC projects <b>↗</b></span>
+            </div>
+          </a>
+
+          <a class="overview-card reveal" href="project/robotic/">
+            <div class="overview-art art-robot" aria-hidden="true">
+              <span class="art-index">PROJECT AREA / 02</span>
+              <div class="robot-orbit"><span></span><i></i><b>ROBOTICS</b></div>
+              <span class="art-caption">ROBOTICS / CONTROL SYSTEMS</span>
+            </div>
+            <div class="overview-copy">
+              <p class="project-type">ROS 2 / GAZEBO / U-ROV</p>
+              <h3>Robotics &amp; Control</h3>
+              <p>Robot simulation, underwater-vehicle control, sensor integration and autonomous-system development.</p>
+              <span class="text-link">Explore robotics <b>↗</b></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section-block section-alt" id="capabilities">
+      <div class="section-wrap section-grid">
+        <div class="section-heading reveal">
+          <p class="section-label">03 / CAPABILITIES</p>
+          <h2>Tools for building<br><span class="muted">intelligent systems.</span></h2>
+        </div>
+
+        <div class="skill-content reveal">
+          <p class="lead">A multidisciplinary toolkit across automation, robotics software, simulation and control.</p>
+          <p class="skill-note">
+            The technologies below reflect the areas represented in my projects.
+            Project pages provide context for how each tool or method was used.
+          </p>
+
+          <div class="skill-list">
+            <div class="skill-row">
+              <span>01</span>
+              <div><h3>Industrial Automation</h3><p>PLC · CODESYS · Ladder Diagram</p></div>
+              <b>INDUSTRY</b>
+            </div>
+            <div class="skill-row">
+              <span>02</span>
+              <div><h3>Robotics &amp; Middleware</h3><p>ROS 2 · Gazebo · Robot Modelling</p></div>
+              <b>ROBOTICS</b>
+            </div>
+            <div class="skill-row">
+              <span>03</span>
+              <div><h3>Programming &amp; Design</h3><p>Python · C++ · Linux · Git · MATLAB / Simulink · AutoCAD</p></div>
+              <b>SOFTWARE</b>
+            </div>
+            <div class="skill-row">
+              <span>04</span>
+              <div><h3>Control &amp; Estimation</h3><p>PID · SMC · MPC · Nonlinear Control · UKF</p></div>
+              <b>CONTROL</b>
+            </div>
+            <div class="skill-row">
+              <span>05</span>
+              <div><h3>Engineering Analysis</h3><p>System Modelling · Simulation · Performance Evaluation</p></div>
+              <b>ANALYSIS</b>
+            </div>
+            <div class="skill-row">
+              <span>06</span>
+              <div><h3>Technical Documentation</h3><p>LaTeX · IPE · Microsoft PowerPoint</p></div>
+              <b>DOCUMENTATION</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section-block" id="contact">
+      <div class="section-wrap section-grid">
+        <div class="section-heading reveal">
+          <p class="section-label">04 / CONTACT</p>
+          <h2>Let’s put it<br><span class="muted">to work.</span></h2>
+        </div>
+
+        <div class="contact-content reveal">
+          <p class="lead">
+            Interested in automation, control engineering or robotic
+            applications? Get in touch to discuss technical work or
+            collaboration.
+          </p>
+          <div class="contact-links">
+            <a class="contact-item" href="mailto:matthew.troy271@gmail.com">
+              <span>EMAIL</span><b>matthew.troy271@gmail.com</b><span>↗</span>
+            </a>
+            <a class="contact-item" href="https://github.com/m4ttroy" target="_blank" rel="noopener noreferrer">
+              <span>GITHUB</span><b>github.com/m4ttroy</b><span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">✳</span><span>MATTHEW<span class="accent">.TROY</span></span></a><span>DESIGNED TO DOCUMENT. BUILT TO EXPLORE.</span><a href="#home">BACK TO TOP ↑</a><span>© <span id="year"></span> Matthew Troy P.</span></footer>
+  <footer class="site-footer">
+    <span>© <span data-current-year></span> Matthew Troy Putra</span>
+    <span>DESIGNED TO EXPLORE. BUILT TO IMPLEMENT.</span>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robotics and control-system projects by Matthew Troy Putra, including underwater robotics, ROS 2 and Gazebo simulation.">
+  <meta name="author" content="Matthew Troy Putra, S.T., M.T.">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="Robotics Projects | Matthew Troy Putra">
+  <meta property="og:description" content="Underwater robotics, simulation, control and autonomous-system development.">
+  <meta property="og:type" content="website">
+  <title>Robotics Projects | Matthew Troy Putra</title>
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script src="../../assets/script.js" defer></script>
+</head>
+
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Matthew Troy Putra — home">
+      <span class="brand-mark">M<span>.</span></span>
+      <span class="brand-name">MATTHEW TROY PUTRA</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="../../#about">About</a>
+      <a href="../plc/">PLC Projects</a>
+      <a href="./" aria-current="page">Robotics</a>
+      <a href="../../#capabilities">Capabilities</a>
+      <a class="nav-contact" href="../../#contact">Contact <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero band">
+      <div class="page-hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> ROBOTICS / SIMULATION / CONTROL</p>
+        <h1>Robots that sense, <span class="gradient-text">move and adapt.</span></h1>
+        <p class="hero-description">
+          A selection of work and research directions in underwater robotics,
+          robot simulation, control-system design and autonomous behaviour.
+          The entries distinguish simulation work from research and
+          architecture studies.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#rov-simulation">Explore the projects <span>↓</span></a>
+          <a class="button button-secondary" href="../../">Back to home <span>↗</span></a>
+        </div>
+      </div>
+
+      <ol class="project-index reveal" aria-label="Jump to a robotics project">
+        <li><a href="#rov-simulation"><span>01</span><b>BlueROV2 Simulation</b><em>GAZEBO / ROS 2</em></a></li>
+        <li><a href="#visual-servoing"><span>02</span><b>Underwater Visual Servoing</b><em>CONTROL</em></a></li>
+        <li><a href="#multi-rov"><span>03</span><b>Multi-U-ROV Architecture</b><em>CONCEPT STUDY</em></a></li>
+      </ol>
+    </section>
+
+    <!-- PROJECT 01 -->
+    <section class="band band-alt" id="rov-simulation">
+      <div class="section-wrap robotics-project">
+        <div class="robotics-art art-rov reveal" aria-hidden="true">
+          <span class="art-index">PROJECT / 001</span>
+          <div class="rov-illustration">
+            <div class="rov-hull"></div>
+            <div class="rov-frame"></div>
+            <div class="rov-light"></div>
+            <div class="rov-sonar"></div>
+          </div>
+          <span class="art-caption">BLUE ROV 2 / UNDERWATER SIMULATION</span>
+        </div>
+
+        <div class="project-body reveal">
+          <p class="section-label">01 / SIMULATION &amp; AUTONOMOUS CONTROL</p>
+          <h2>BlueROV2 Survey &amp; Obstacle-Avoidance Simulation</h2>
+          <p class="project-summary">
+            A simulation workflow for underwater-robot survey missions,
+            combining waypoint tracking, vehicle control and sonar-based
+            obstacle detection in a Gazebo environment.
+          </p>
+
+          <h3 class="mini-title">ENGINEERING SCOPE</h3>
+          <ul class="detail-list">
+            <li>BlueROV2 model operating in a Gazebo underwater environment.</li>
+            <li>ROS 2 integration with ArduSub guided setpoint control.</li>
+            <li>Ping sonar data used for obstacle-detection and avoidance experiments.</li>
+            <li>Survey-path following and controller evaluation using trajectory and execution metrics.</li>
+          </ul>
+
+          <div class="tags">
+            <span>BlueROV2</span><span>ROS 2</span><span>Gazebo</span>
+            <span>ArduSub</span><span>Ping Sonar</span><span>Control</span>
+          </div>
+          <p class="status-note"><span class="status-dot"></span> SIMULATION / CONTROLLER DEVELOPMENT</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 02 -->
+    <section class="band" id="visual-servoing">
+      <div class="section-wrap robotics-project robotics-project-flip">
+        <div class="robotics-art art-vision reveal" aria-hidden="true">
+          <span class="art-index">PROJECT / 002</span>
+          <div class="vision-illustration">
+            <div class="vision-frame"></div>
+            <div class="vision-target"></div>
+            <div class="vision-crosshair">+</div>
+            <span>IMAGE-BASED FEEDBACK</span>
+          </div>
+          <span class="art-caption">VISUAL SERVOING / UNDERWATER ROBOTICS</span>
+        </div>
+
+        <div class="project-body reveal">
+          <p class="section-label">02 / CONTROL ENGINEERING RESEARCH</p>
+          <h2>Visual Servoing for an Underwater Robot</h2>
+          <p class="project-summary">
+            Master's thesis work focused on image-based visual servoing (IBVS)
+            for nonlinear control of an underwater robot. The research connects
+            visual feedback with the robot's motion and control objectives.
+          </p>
+
+          <h3 class="mini-title">RESEARCH TOPICS</h3>
+          <ul class="detail-list">
+            <li>Image-based visual-servoing control formulation.</li>
+            <li>Relationship between image features and vehicle motion.</li>
+            <li>Nonlinear control design for underwater-robot applications.</li>
+            <li>Model-based analysis of the vehicle's motion response.</li>
+          </ul>
+
+          <div class="tags">
+            <span>IBVS</span><span>Underwater Robotics</span>
+            <span>Nonlinear Control</span><span>System Modelling</span>
+          </div>
+          <p class="status-note"><span class="status-dot"></span> MASTER'S THESIS / RESEARCH</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 03 -->
+    <section class="band band-alt" id="multi-rov">
+      <div class="section-wrap robotics-project">
+        <div class="robotics-art art-network reveal" aria-hidden="true">
+          <span class="art-index">STUDY / 003</span>
+          <div class="network-illustration">
+            <div class="network-node mothership">M</div>
+            <div class="network-node agent agent-one">A1</div>
+            <div class="network-node agent agent-two">A2</div>
+            <i class="network-link link-one"></i>
+            <i class="network-link link-two"></i>
+          </div>
+          <span class="art-caption">CENTRALIZED MULTI-VEHICLE ARCHITECTURE</span>
+        </div>
+
+        <div class="project-body reveal">
+          <p class="section-label">03 / SYSTEM ARCHITECTURE STUDY</p>
+          <h2>Centralized Multi-U-ROV Architecture</h2>
+          <p class="project-summary">
+            An architecture study for a three-vehicle underwater system: one
+            mothership coordinates two agent vehicles, while maintaining
+            independent tether connections to the agents and an uplink to the
+            ground station.
+          </p>
+
+          <h3 class="mini-title">ARCHITECTURE CONCEPT</h3>
+          <ul class="detail-list">
+            <li>One mothership acts as the central coordination vehicle.</li>
+            <li>Two agent U-ROVs operate as subordinate vehicles.</li>
+            <li>Each agent has an independent tether connection to the mothership.</li>
+            <li>The mothership provides the communication link to the ground system.</li>
+          </ul>
+
+          <div class="tags">
+            <span>Multi-Agent Systems</span><span>U-ROV</span>
+            <span>Centralized Control</span><span>System Architecture</span>
+          </div>
+          <p class="status-note"><span class="status-dot"></span> CONCEPT / ARCHITECTURE STUDY</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-wrap cta reveal">
+        <div>
+          <p class="section-label">NEXT / INDUSTRIAL AUTOMATION</p>
+          <h2>Explore the <span class="muted">PLC projects.</span></h2>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="../plc/">PLC projects <span>↗</span></a>
+          <a class="button button-secondary" href="../../#contact">Contact <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span data-current-year></span> Matthew Troy Putra</span>
+    <span>DESIGNED TO EXPLORE. BUILT TO IMPLEMENT.</span>
+  </footer>
+</body>
+</html>
