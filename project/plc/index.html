@@ -7,7 +7,7 @@
   <meta name="author" content="Matthew Troy Putra, S.T., M.T.">
   <meta name="theme-color" content="#07111f">
   <meta property="og:title" content="PLC Projects | Matthew Troy Putra">
-  <meta property="og:description" content="CODESYS PLC simulations covering process control, counters and sequence logic.">
+  <meta property="og:description" content="CODESYS PLC simulations with HMI screens, covering process control, counters and sequence logic.">
   <meta property="og:type" content="website">
   <title>PLC Projects | Matthew Troy Putra</title>
 
@@ -48,7 +48,7 @@
         <p class="eyebrow"><span class="status-dot"></span> INDUSTRIAL AUTOMATION / PLC</p>
         <h1>PLC Projects <span class="gradient-text">Engineering Portfolio.</span></h1>
         <p class="hero-description">
-          Simulations are built using CODESYS around practical automation tasks: a water tank that manages its level, a parking-lot spot counter that track vehicles entering and going out, and a machine that fills bottles automatically. Each projects are simulated using the built-in HMI editor and recorded for documentation. All projects are paired with a short explanation of its control sequence, and test procedure.
+          Three CODESYS PLC programs built around practical automation tasks: a water tank that manages its own level, a parking-lot counter that tracks vehicles entering and leaving, and a machine that fills bottles automatically. Each program is simulated with CODESYS Visualization (the built-in HMI editor) and screen-recorded, with the ladder logic and the HMI shown together. Every project includes its control sequence, I/O list and test procedure.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#water-tank">View the projects <span>↓</span></a>
@@ -68,45 +68,51 @@
       <div class="project section-wrap">
         <div class="project-media reveal">
           <div class="video-frame">
-            <video controls preload="metadata" playsinline aria-label="Water tank level control simulation">
+            <video controls preload="metadata" playsinline aria-label="Water tank level control simulation with ladder logic and HMI">
               <source src="../../assets/media/plc/Water_Tank_Sim.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="video-caption"><span>Water Tank Simulation Using Two-level Sensor</span><span>Built-in HMI Editor</span></p>
+          <p class="video-caption"><span>Water tank simulation with two level sensors</span><span>Ladder logic + HMI</span></p>
         </div>
 
         <div class="project-body reveal">
           <p class="section-label">01 / PROCESS CONTROL</p>
           <h2>Water Tank Level Control</h2>
+          <!-- CONFIRM: the pump sensor "cuts off the pump and raises an alert" (both phrases came from your old text) -->
           <p class="project-summary">
-            A two-level water buoy sensors arrangement. A lower sensor requests filling when the level is low to prevent empty tank, while an upper sensor stops the filling operation when the tank reaches its upper limit to prevent overfilled tank. The motor-pump is also equiped with a cut-off sensor if no water is detected to prevent motor damage. Simulation uses built-in HMI with switches and LED indicators to interact with the system.
+            A two-level buoy sensor arrangement. The lower sensor requests filling when the level is low, preventing an empty tank, and the upper sensor stops filling when the tank reaches its upper limit, preventing overflow. A sensor inside the motor-pump detects whether water is present and cuts off the pump when none is detected, preventing motor damage. The simulation uses a built-in HMI with switches and LED indicators to operate the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
           <ol class="logic-steps">
-            <li>The lower-level sensor detects if the tank needs filling.</li>
-            <li>The fill output remains active as the water level rises between the two sensors.</li>
+            <li>The lower-level sensor detects that the tank needs filling.</li>
+            <li>The fill output stays on as the water level rises between the two sensors.</li>
             <li>The upper-level sensor detects the full condition and switches the fill output off.</li>
-            <li>A sensor is positioned to detect water inside the motor-pump and will raise alert if not presence.</li>
-            <li>Fault sensor is trigerred manually to check system response.</li>
+            <li>A sensor inside the motor-pump detects whether water is present. If none is detected, the pump is cut off and an alert is raised.</li>
           </ol>
           <p class="note">
-            The separation between the lower and upper switching points creates
-            a hysteresis band. This helps prevent rapid on/off switching around
-            a single level threshold.
+            The gap between the lower and upper switching points creates a hysteresis band, which prevents rapid on/off switching around a single level threshold.
           </p>
 
           <h3 class="mini-title">I/O OVERVIEW</h3>
           <dl class="io-grid">
             <div>
               <dt>INPUTS</dt>
-              <dd><ul><li>Lower-level sensor</li><li>Upper-level sensor</li><li>Motor-pump sensor</li></ul></dd>
+              <dd><ul><li>Lower-level sensor</li><li>Upper-level sensor</li><li>Motor-pump water sensor</li></ul></dd>
             </div>
             <div>
               <dt>OUTPUTS</dt>
-              <dd><ul><li>Motor-pump outlet</li></ul></dd>
+              <dd><ul><li>Motor-pump</li><li>Alert indicator</li></ul></dd>
             </div>
           </dl>
+
+          <h3 class="mini-title">TEST PROCEDURE</h3>
+          <ol class="logic-steps">
+            <li>Set the level below the lower sensor. Expected: the fill output switches on.</li>
+            <li>Raise the level between the two sensors. Expected: the fill output stays on.</li>
+            <li>Raise the level to the upper sensor. Expected: the fill output switches off.</li>
+            <li>Trigger the motor-pump sensor manually to simulate no water. Expected: the pump is cut off and an alert is raised.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -116,31 +122,32 @@
       <div class="project project-flip section-wrap">
         <div class="project-media reveal">
           <div class="video-frame">
-            <video controls preload="metadata" playsinline aria-label="Parking garage counter simulation">
+            <video controls preload="metadata" playsinline aria-label="Parking garage counter simulation with ladder logic and HMI">
               <source src="../../assets/media/plc/Garage_Counter.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="video-caption"><span>Parking-lot Spots Counter</span><span>Built-in HMI Editor</span></p>
+          <p class="video-caption"><span>10-spot parking-lot counter</span><span>Ladder logic + HMI</span></p>
         </div>
 
         <div class="project-body reveal">
           <p class="section-label">02 / CTUD</p>
           <h2>Parking Garage Counter</h2>
+          <!-- CONFIRM: 10 spots, FULL when 0 spots are available, EMPTY when all 10 are available -->
           <p class="project-summary">
-            A parking-lot spots counter to monitor spots available and returns number of available spots, empty, and full signal. Vehicle entry and exit updates the current number of vehicles in the parking-lot counter, allowing the system to track occupancy and indicate when capacity is reached. Add guard to prevent minus and over capacity from the available spots configured. Simulation uses built-in HMI with switches, text-box, and LED indicators to interact with the system.
+            A counter for a 10-spot parking lot that monitors the available spots and returns the number of available spots, plus FULL and EMPTY signals. Vehicle entries and exits update the count, so the system can track occupancy and indicate when capacity is reached. Guard logic prevents the count from going below zero or above the configured capacity. The simulation uses a built-in HMI with switches, a text box and LED indicators to operate the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
           <ol class="logic-steps">
-            <li>An entry sensor detects a vehicle entering and decrease the count of available spots.</li>
-            <li>An exit sensor detects a vehicle exitting and increase the count of available spots.</li>
-            <li>The current count is compared against the configured garage capacity and returns FULL or EMPTY indicator signal.</li>
-            <li>A guard is added to prevent minus or over capacity of the parking-lot spots.</li>
-            <li>Minus capacity and over capacity are tried to check the system response.</li>
+            <li>An entry sensor detects a vehicle entering and decreases the available spots by one.</li>
+            <li>An exit sensor detects a vehicle leaving and increases the available spots by one.</li>
+            <li>The count is compared against the configured capacity and returns a FULL or EMPTY indicator signal.</li>
+            <li>Guard logic prevents the count from going below zero or above capacity.</li>
           </ol>
           <p class="note">
-            A parking-lots counter to monitor the available spots to ease a driver when searching for parking area. Uses simple CTUD to monitor the events and returns the available space.
+            Uses a simple CTUD (count up/down) counter to track entry and exit events and return the available spots, which helps drivers find parking.
           </p>
+
           <h3 class="mini-title">I/O OVERVIEW</h3>
           <dl class="io-grid">
             <div>
@@ -149,9 +156,18 @@
             </div>
             <div>
               <dt>OUTPUTS</dt>
-              <dd><ul><li>Vehicle-count display</li><li>Full indicator</li><li>Empty indicator</li></ul></dd>
+              <dd><ul><li>Available-spots display</li><li>FULL indicator</li><li>EMPTY indicator</li></ul></dd>
             </div>
           </dl>
+
+          <h3 class="mini-title">TEST PROCEDURE</h3>
+          <ol class="logic-steps">
+            <li>Trigger the entry sensor once. Expected: the available spots decrease by one.</li>
+            <li>Trigger the exit sensor once. Expected: the available spots increase by one.</li>
+            <li>Trigger the entry sensor until the lot is full. Expected: the FULL indicator turns on.</li>
+            <li>Trigger the entry sensor again while full. Expected: the count stays at zero available spots (guard).</li>
+            <li>Trigger the exit sensor until the lot is empty, then once more. Expected: the EMPTY indicator turns on and the count does not exceed capacity (guard).</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -161,43 +177,51 @@
       <div class="project section-wrap">
         <div class="project-media reveal">
           <div class="video-frame">
-            <video controls preload="metadata" playsinline aria-label="Bottle filling machine simulation">
+            <video controls preload="metadata" playsinline aria-label="Bottle filling machine simulation with ladder logic and HMI">
               <source src="../../assets/media/plc/Bottle_Fill_TON.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="video-caption"><span>Automatic Bottle Filling</span><span>Built-in HMI Editor</span></p>
+          <p class="video-caption"><span>Automatic bottle filling with a TON timer</span><span>Ladder logic + HMI</span></p>
         </div>
 
         <div class="project-body reveal">
-          <p class="section-label">03 / TON-Delay</p>
+          <p class="section-label">03 / TON-DELAY</p>
           <h2>Bottle Filling Machine</h2>
+          <!-- CONFIRM: conveyor motor is an output, 5-second preset, protection sensor stops the system -->
           <p class="project-summary">
-            A timed filling sequence. A TON (on-delay) timer controls the filling interval after a bottle is detected at the filling position and automatically retrieve the new bottle to be filled. The conveyor-belt is also equiped with a protection sensor if a fault is detected to prevent motor damage. Simulation uses built-in HMI with switches and LED indicators to interact with the system.
+            A timed filling sequence. A TON (on-delay) timer sets the 5-second filling interval after a bottle is detected at the filling position, and the conveyor then brings in the next bottle automatically. The conveyor motor has a protection sensor that stops the system when a fault is detected, preventing motor damage. The simulation uses a built-in HMI with switches and LED indicators to operate the system.
           </p>
 
           <h3 class="mini-title">HOW IT WORKS</h3>
           <ol class="logic-steps">
             <li>A bottle reaches the filling position and activates the detection input.</li>
-            <li>The fill valve opens and the TON timer begins timing.</li>
-            <li>When the timer reaches its preset time, the filling output switches off.</li>
-            <li>The sequence returns to a state ready for the next bottle by moving the conveyor-belt.</li>
-            <li>Fault sensor is trigerred manually to check system response.</li>
+            <li>The fill valve opens and the TON timer starts.</li>
+            <li>When the timer reaches its 5-second preset, the fill valve closes.</li>
+            <li>The conveyor belt moves the filled bottle out and the next bottle in, ready for the next cycle.</li>
           </ol>
           <p class="note">
-            A time-based filling sequence that assumes the flow rate is sufficiently consistent, and automate the bottle changing activity with detection sensor and TON function.
+            A time-based filling sequence that assumes a consistent flow rate. Bottle changing is automated with the detection sensor and the TON timer.
           </p>
 
           <h3 class="mini-title">I/O OVERVIEW</h3>
           <dl class="io-grid">
             <div>
               <dt>INPUTS</dt>
-              <dd><ul><li>Bottle-detection sensor</li><li>TON Function</li><li>Motor protection sensor</li></ul></dd>
+              <dd><ul><li>Bottle-detection sensor</li><li>Conveyor motor protection sensor</li></ul></dd>
             </div>
             <div>
               <dt>OUTPUTS</dt>
-              <dd><ul><li>Fill valve</li></ul></dd>
+              <dd><ul><li>Fill valve</li><li>Conveyor motor</li></ul></dd>
             </div>
           </dl>
+
+          <h3 class="mini-title">TEST PROCEDURE</h3>
+          <ol class="logic-steps">
+            <li>Place a bottle at the filling position. Expected: the fill valve opens and the TON timer starts.</li>
+            <li>Wait for the timer to reach 5 seconds. Expected: the fill valve closes.</li>
+            <li>Observe the conveyor after filling. Expected: the filled bottle moves out and the next bottle moves in.</li>
+            <li>Trigger the protection sensor manually during operation. Expected: the system stops.</li>
+          </ol>
         </div>
       </div>
     </section>
